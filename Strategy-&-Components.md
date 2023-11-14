@@ -23,6 +23,8 @@ We will use substructure matching to distance-based bond inference to do that ef
 We will need ways to use the molecular topology description to “condition” the potential energy and disfavor or eliminate chemical species that don’t match the desired constraints on molecular topology. 
 We will need a way to compose arbitrary potentials with topologies to condition them and produce useful potentials we can sample, or distributions we can sample / generate conformations from.
 
+
+
 ### Markov Chain Monte Carlo framework
 
 Sampling in molecular simulation can be considered a form of Markov chain Monte Carlo (MCMC), where we aim to sample from a conditional or joint distribution with MCMC moves that preserve this density.
@@ -55,7 +57,24 @@ The probability of any given state can be written as
 $$
 p(\vec{x}, k) \propto exp(-\beta_k U_k + g_k)
 $$
+
 where $g_k$ is a weight factor corresponding to the $k$th state. If all states $k$ are sampled uniformly $g_k$ is equal to the free energy.
 
 We can formulate joint distributions $p(\vec{x}, \Lambda)$ for
-- dynamic variables: 
+- dynamic variables: $X = {x, V, N}$
+  - x : instantaneous configuration
+  - V : box volume / geometry
+  - N : number of atoms, protonation states, number of counterion pairs, etc
+- thermodynamic state parameters: $ \Theta = { p, T, \mu, \lambda, g }$
+  - p : pressure
+  - T : temperature
+  - $\mu$ : chemical potential
+  - $\lambda$ : alchemical parameter
+  - g : bias for chemical states
+
+This itself can be "sliced" into conditional distributions in various different ways so that we can “plug in” various MCMC samplers to sample from conditional distributions. For example, we may want to sample 
+x, V ~ p(x, V | N, p, T, µ, λ, g)
+N ~ p(N | x, V, p, T, µ, λ, g)
+etc.
+
+ 
