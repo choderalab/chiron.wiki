@@ -64,13 +64,14 @@ We can formulate joint distributions $p(\vec{x}, \Lambda)$ for
 - dynamic variables: $X = {x, V, N}$
   - x : instantaneous configuration
   - V : box volume / geometry
-  - N : number of atoms, protonation states, number of counterion pairs, etc
+  - n : protonation states, number of counterion pairs, etc
 - thermodynamic state parameters: $ \Theta = { p, T, \mu, \lambda, g }$
   - p : pressure
   - T : temperature
   - $\mu$ : chemical potential
   - $\lambda$ : alchemical parameter
   - g : bias for chemical states
+  - N : number of atoms
 
 This itself can be "sliced" into conditional distributions in various different ways so that we can “plug in” various MCMC samplers to sample from conditional distributions. For example, we may want to sample 
 x, V ~ p(x, V | N, p, T, µ, λ, g)
