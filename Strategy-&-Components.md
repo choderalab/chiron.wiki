@@ -61,11 +61,11 @@ $$
 where $g_k$ is a weight factor corresponding to the $k$th state. If all states $k$ are sampled uniformly $g_k$ is equal to the free energy.
 
 We can formulate joint distributions $p(\vec{x}, \Lambda)$ for
-- dynamic variables: $X = {x, V, N}$
+- dynamic variables, $X = {x, V, N}$, represented in the `SamplerState` class:
   - x : instantaneous configuration
   - V : box volume / geometry
   - n : protonation states, number of counterion pairs, etc
-- thermodynamic state parameters: $ \Theta = { p, T, \mu, \lambda, g }$
+- thermodynamic state parameters, $ \Theta = { p, T, \mu, \lambda, g }$, represented in the `ThermodynamicState` class
   - p : pressure
   - T : temperature
   - $\mu$ : chemical potential
@@ -73,7 +73,7 @@ We can formulate joint distributions $p(\vec{x}, \Lambda)$ for
   - g : bias for chemical states
   - N : number of atoms
 
-This itself can be "sliced" into conditional distributions in various different ways so that we can “plug in” various MCMC samplers to sample from conditional distributions. For example, we may want to sample 
+This can be "sliced" into conditional distributions in different ways so that we can “plug in” various MCMC samplers to sample from conditional distributions. For example, we may want to sample 
 x, V ~ p(x, V | N, p, T, µ, λ, g)
 N ~ p(N | x, V, p, T, µ, λ, g)
 etc.
