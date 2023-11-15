@@ -61,11 +61,11 @@ $$
 where $g_k$ is a weight factor corresponding to the $k$th state. If all states $k$ are sampled uniformly $g_k$ is equal to the free energy.
 
 We can formulate joint distributions $p(\vec{x}, \Lambda)$ for
-- dynamic variables, $X = {x, V, N}$, represented in the `SamplerState` class:
+- dynamic variables, $X = { x, V, N }$, represented in the `SamplerState` class:
   - x : instantaneous configuration
   - V : box volume / geometry
   - n : protonation states, number of counterion pairs, etc
-- thermodynamic state parameters, $ \Theta = { p, T, \mu, \lambda, g }$, represented in the `ThermodynamicState` class
+- thermodynamic state parameters, $\Theta = { p, T, \mu, \lambda, g }$ , represented in the `ThermodynamicState` class
   - p : pressure
   - T : temperature
   - $\mu$ : chemical potential
