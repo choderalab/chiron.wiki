@@ -7,9 +7,33 @@ The initial focus is on streamlining neural network potentials (NNPs) for effici
 We understand the critical importance of usability in software development; hence, we have crafted our architecture with clean and straightforward APIs. 
 These APIs are designed to offer scientists the ease of customizing routines and integrating workflows with minimal overhead.
 
-The **chiron** package is focused on the Markov Chain Monte Carlo (MCMC) state sampler and enhanced Monte Carlo based sampling methods. 
-Further, we provide the [auditorium](https://github.com/choderalab/auditorium) package – an automated NNP testing and benchmark suite designed to validate and compare the performance of various NNPs with rigor and transparency. 
-In tandem, [modelforge](https://github.com/choderalab/modelforge), is centered around the implementation and infrastructure to train, create, optimize and store neural network potentials (NNPs) effectively.
+### Key components
+
+* **Chiron Package**: Specializes in Markov Chain Monte Carlo (MCMC) state sampling and advanced Monte Carlo-based methods.
+* **Auditorium Package**: A suite for automated NNP testing and benchmarking, ensuring performance validation with rigor and transparency.
+* **Modelforge**: Dedicated to the training, optimizing, and managing neural network potentials (NNPs).
+
+## Goals
+
+### Minimum viable product (MVP)
+The MVP aims to utilize chiron and a modelforge-trained NNP for calculating alchemical free energies, surpassing the molecular mechanics free energy estimates in protein-ligand systems.
+
+### Fully developed product
+
+The comprehensive version will incorporate
+* a variety of Monte Carlo (MC) moves to construct Markov Chains to sample slow degrees of freedom (e.g., MC moves mixed with Langevin Dynamics that sample selected rotamers or dihedrals, sample different binding modes/sites, and protonation and tautomeric states)
+* multistate sampling methods to sample different thermodynamic states using multiple replicas
+* Optimization of potentials and/or protocols based on thermodynamic observables (when experimental data are available).
+
+### Milestones for achieving the MVP
+
+To achieve the MVP, the following milestones need to be reached:
+* **NNP training**: train a fast and expressive neural network potential on a training set appropriate for molecular dynamics simulations using **modelforge**
+  * **Dataset**: the SPICE dataset contains the most appropriate selection of chemical space, but pertaining might still be necessary to ensure that the potential energy landscape can be sampled
+* **Simulation stability**: ensure stability of molecular simulations within the applicability domain, leveragin insights gained in the development and application of [StableNetGuardOwl](https://github.com/Exscientia/StableNetGuardOwl) and [Auditorium](https://github.com/choderalab/auditorium)
+* **Alchemical Protocol**: implement an NNP-compatible alchemical protocol.
+  * **Methodology**: focus on methods that avoid reliance on bonded terms to achieve overlap in conformational space (i.e., single/dual topology with dummy atoms). We will use the alchemical transfer method for absolute/relative binding free energy calculations
+
 
 ## Table of Contents
 
