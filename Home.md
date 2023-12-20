@@ -16,7 +16,7 @@ These APIs are designed to offer scientists the ease of customizing routines and
 ## Goals
 
 ### Minimum viable product (MVP)
-The MVP will calculate alchemical free energies using **chiron** and a neural network potential trained with **modelforge**, improving the baseline molecular mechanics free energy estimate on protein-ligand systems. 
+The MVP will calculate alchemical free energies using **chiron** and a neural network potential trained with **modelforge**, improving the baseline molecular mechanics binding free energy estimate on protein-ligand systems.  
 
 ### Fully developed product
 
@@ -30,7 +30,7 @@ The comprehensive version will incorporate
 To achieve the MVP, the following milestones need to be reached:
 * **NNP training**: train a fast and expressive neural network potential on a training set appropriate for molecular dynamics simulations using **modelforge**
   * **Dataset**: the SPICE dataset contains the most appropriate selection of chemical space, but pertaining might still be necessary to ensure that the potential energy landscape can be sampled
-* **Simulation stability**: ensure stability of molecular simulations within the applicability domain, leveragin insights gained in the development and application of [StableNetGuardOwl](https://github.com/Exscientia/StableNetGuardOwl) and [Auditorium](https://github.com/choderalab/auditorium)
+* **Simulation stability**: ensure the stability of molecular simulations within the applicability domain, leveraging insights gained in the development and application of [StableNetGuardOwl](https://github.com/Exscientia/StableNetGuardOwl) and [Auditorium](https://github.com/choderalab/auditorium)
 * **Alchemical Protocol**: implement an NNP-compatible alchemical protocol.
   * **Methodology**: focus on methods that avoid reliance on bonded terms to achieve overlap in conformational space (i.e., single/dual topology with dummy atoms). We will use the alchemical transfer method for absolute/relative binding free energy calculations
 
