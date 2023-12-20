@@ -16,7 +16,7 @@ These APIs are designed to offer scientists the ease of customizing routines and
 ## Goals
 
 ### Minimum viable product (MVP)
-The MVP aims to utilize chiron and a modelforge-trained NNP for calculating alchemical free energies, surpassing the molecular mechanics free energy estimates in protein-ligand systems.
+The MVP will calculate alchemical free energies using **chiron** and a neural network potential trained with **modelforge**, improving the baseline molecular mechanics free energy estimate on protein-ligand systems. 
 
 ### Fully developed product
 
