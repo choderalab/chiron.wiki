@@ -29,10 +29,12 @@ The comprehensive version will incorporate
 
 To achieve the MVP, the following milestones need to be reached:
 * **NNP training**: train a fast and expressive neural network potential on a training set appropriate for molecular dynamics simulations using **modelforge**
-  * **Dataset**: the SPICE dataset contains the most appropriate selection of chemical space, but pertaining might still be necessary to ensure that the potential energy landscape can be sampled
-  * **Simulation stability**: ensure the stability of molecular simulations within the applicability domain, leveraging insights gained in the development and application of [StableNetGuardOwl](https://github.com/Exscientia/StableNetGuardOwl) and [Auditorium](https://github.com/choderalab/auditorium)
+  * **Dataset**: the SPICE dataset contains the most appropriate selection of chemical space, but pre-training might still be necessary to ensure that the potential energy landscape can be sampled. 
+   * Alternatively, instead of training directly from spice, train an ML potential from MM energy using molecules (conformers) defined in SPICE to allow more direct comparison with MM.
+   * **Simulation stability**: ensure the stability of molecular simulations within the applicability domain, leveraging insights gained in the development and application of [StableNetGuardOwl](https://github.com/Exscientia/StableNetGuardOwl) and [Auditorium](https://github.com/choderalab/auditorium)
 * **Alchemical Protocol**: implement an NNP-compatible alchemical protocol.
-  * **Methodology**: focus on methods that avoid reliance on bonded terms to achieve overlap in conformational space (i.e., single/dual topology with dummy atoms). We will use the alchemical transfer method for absolute/relative binding free energy calculations
+  * **Methodology**: focus on methods that avoid reliance on bonded terms to achieve overlap in conformational space (i.e., single/dual topology with dummy atoms). We will use the alchemical transfer method (ATM) for absolute/relative binding free energy calculations.
+   * Use single replica method, such as Times Square Sampling on host-guest datasets.
 
 
 ## Table of Contents
