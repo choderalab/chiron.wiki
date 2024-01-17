@@ -2,7 +2,7 @@
 
 This page gives an overview of the relevant theoretical framework behind Markov chain Monte Carlo (MCMC) for biomolecular simulations.
 
-## Probability density
+## Probability density and the reduced potential
 
 The fundamental goal of this package is the study of properties that depend on equilibrium probability densities of interest, $\pi(x ; \theta)$:
 
@@ -20,7 +20,7 @@ $u(x; \theta)$ is the **reduced potential**, and has a general form that allows 
 
 $$ u(x ; \theta) = \beta \left[ U_0(x) + U_1(x ;\lambda) + p V(x) + \sum_{l=1}^M \mu_l N_l(x) + \cdots \right] $$
 
-Here, the thermodynamic parameter vector $\theta \equiv \[ \beta, U_0, \lambda, p, \mu_1, \ldots, \mu_M, ... \]$ represents a collection of thermodynamic parameters that are held constant. This can be any combination of
+Here, the thermodynamic parameter vector $\theta \equiv \\{ \beta, U_0, \lambda, p, \mu_1, \ldots, \mu_M, ... \\}$ represents a collection of thermodynamic parameters that are held constant. This can be any combination of
 * Inverse thermal energy $\beta \equiv (k_B T)^{-1}$ or absolute temperature $T$
 * Potential energy function $U_0(x)$ 
 * Alchemical parameters $\lambda$ for an alchemical potential energy function $U_1(x;\lambda)$
@@ -33,8 +33,36 @@ Note that all important operations will involve differences in potential energy,
 Some common examples include
 * NVT : $u(x;\theta) = \beta U(x)$
 * NPT : $u(x;\theta) = \beta [ U(x) + p V(x) ]$
-* $\mu$PT : $u(x;\theta) = \beta [ U(x) + p V(x) + \mu N(x) ]$
+* $\mu$ PT : $u(x;\theta) = \beta [ U(x) + p V(x) + \mu N(x) ]$
 
+## MCMC moves and composability
+
+### MCMC moves
+
+We consider MCMC chains that update the **sampler state** of the dynamic variable $x$ subject to fixed thermodynamic state $\theta$;
+
+$$ x_{n+1} \sim T(x_{n+1} | x_{n}, \theta_{n}) $$
+
+Here, the current sampler state is defined by the pair $(x_{n}, \theta_{n})$, and we generate a new MCMC sampler state $(x_{n+1}, \theta_{n+1})$ where $\theta_{n+1} = \theta_{n}$.
+
+We can also envision MCMC moves that update *both* the dynamic variable $x$ subject to fixed thermodynamic state $\theta$;
+
+$$ x_{n+1}, \theta_{n+1} \sim T(x_{n+1}, \theta_{n+1} | x_{n}, \theta_{n}) $$
+
+To achieve this, we use the [Metropolis-Hastings](https://en.wikipedia.org/wiki/Metropolis%E2%80%93Hastings_algorithm) algorithm, which requires two components to each MCMC move:
+
+1. A process for drawing a proposed sample sample from a **proposal density**
+$$ x', \theta' \sim P(x', \theta' | x, \theta) $$
+2. A means for computing the ratio of reverse to forward proposal probabilities:
+$$ \frac{P(x, \theta | x', \theta')}{P(x', \theta' | x, \theta)} $$
+
+With these two components, we can compute the **Metropolis-Hastings acceptance probability**:
+
+$$ P_\textsf{accept} = \textsf{min} \left\\{ 1,  \frac{P(x, \theta | x', \theta')}{P(x', \theta' | x_{n}, \theta)} \frac{q(x'; \theta')}{q(x_{n}; \theta_{n})} \right\\} $$
+
+The move is accepted if a uniform random variate $r \sim U[0,1]$ is found to be $r < P_\textsf{accept}$, assigning $(x_{n+1}, \theta_{n+1})$ to (x', \theta')$ if accepted, and $(x_{n}, \theta_{n})$ if rejected.
+
+## Design considerations for MCMC code
 
 
 
