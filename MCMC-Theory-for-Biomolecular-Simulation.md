@@ -64,6 +64,56 @@ The move is accepted if a uniform random variate $r \sim U[0,1]$ is found to be 
 
 ## Design considerations for MCMC code
 
+### The public API must be minimal, and confined to what we use in examples
 
+While we are rapidly evolving the codebase, we must keep the public API as minimal as possible since it must remain static to prevent changes within a module from requiring changes outside the module. It is good practice to restrict this to only the essential components---usually what appears in our examples. For example
+```python
+move = LangevinDynamicsMove(...)
+new_sampler_state, new_thermodynamic_state = move.apply(sampler_state, thermodynamic_state)
+```
+Here, the only public method is $apply(...)$.
 
+The MCMC move `LangevinDynamicsMove` may have some class-specific properties or kwargs for the initializer, but it might be useful to initialize to sensible defaults if nothing is specified (e.g. propagate for 1 ps with auto-tuned timestep).
+
+### Everything not in the public API should be non-public
+
+Everything that is not part of the public API of a module should be private to that module.
+
+The reason for this is that it confines refactoring to stay within the module, greatly reducing technical debt and cost for refactoring improvements.
+
+To do this, we use the [non-public convention](https://peps.python.org/pep-0008/#designing-for-inheritance) in naming, documentation, implementation, and design.
+
+### If we are making calls to non-public APIs in another module, something has gone wrong.
+
+If we find ourselves making calls to non-public methods or accessing non-public attributes, we need to stop and fix the public API so that we are no longer doing this.
+
+### We should use the reduced potential to simplify our computations in any ensemble.
+
+The **reduced potential** $u(x;\theta)$ defined allows us to compute the log unnormalized probability $u(x;\theta) = - \ln q(x;\theta)$ for any ensemble. We should encapsulate the computation of the reduced potential in a *single place in the code* (such as the thermodynamic state object) and make sure we do not attempt to replicate this computation elsewhere. If we do try to replicate parts of it elsewhere, we risk multiple parts of code getting out of sync or creating ["spaghetti code"](https://en.wikipedia.org/wiki/Spaghetti_code) dependencies.
+
+### To implement a new MC move, all code must be encapsulated in a single, simple subclass.
+
+Each MCMC move requires we define both (1) the code to propose a new sampler state, and (2) the code to compute the numerically stable log ratio of proposal probabilities to include in the acceptance probability computation:
+
+$$ \alpha \equiv \ln \frac{P(x, \theta | x', \theta')}{P(x', \theta' | x, \theta)} $$
+
+These two *should not* be separated into different classes, or else modifying the behavior of one will immediately cause our code to behave erroneously unless we immediately modify the other. Best practice is to localize all functionality within a single class so it is impossible for this to happen---we can use the same code to compute both (1) and (2) consistently, always.
+
+As a simple example, changing a Monte Carlo barostat from atomic scaling to molecular scaling proposal in (1) will require we also change (2) to account for the number of molecular centers being scaled instead of atomic centers. Failure to do so will result in extremely incorrect volumed densities being sampled.
+
+It may be useful to separate (1) and (2) into different methods of the same class, since (2) may be useful on its own in computing or optimizing path probabilities, but this is an advanced feature we do not have need of right now. This may change later.
+
+Note that we require $\alpha$ to always be finite and non-zero.
+
+### Rejecting disallowed moves and handling proposed NaN energies
+
+**TODO**
+
+### Auto-tuning acceptance rates while still achieving asymptotic consistency
+
+**TODO**
+
+### Examples
+
+**TODO**
 
