@@ -17,6 +17,10 @@ The MCMC moves that are currently implemented are:
 - Monte-Carlo barostats that scale molecules to sample the volume (and scaled positions) with all other thermodynamic parameters fixed
 - Monte-Carlo displacement moves that update positions for all particles $x$ using a random displacement
 
+To provide the right level of abstraction, we implement a base class `MCMCMove`, that is inherited both by `MetropolizedMCMCMove` and `NonMetropolizedMCMCMove` and implements an abstract `_apply` method, that each MCMCMove needs to overwrite and which is called by the `MCMCSampler` (consuming both a `ThermodynamicState` and `SamplerState`). 
+Each subclassed `MetropolizedMCMCMove` needs to provide a `_propose` method (which is called by the `_apply` method). `_propose` implements (1) a `_propose_new_state` method proposing a new state $$x_{new} = p(x_{new} | x_{old})$$ given $x_{old}$ and a proposal distribution $p$ and (2) calculates the log acceptance probability $\alpha$. `_propose()` returns the log acceptance probability and $x_{new}$, which are then passed to the `_accept_reject` method.
+`_accept_reject` uses the Metropolis-Hasting criteria to either accept or reject $x_{new}$.
+
 ## Reporter
 
 `chiron` hides much of the complexity of reporting behind the scenes. Every MCMCMove creates its reporter and writes coordinates and log files in the directory defined in the `BaseReporter` class.
@@ -26,4 +30,4 @@ The MCMC moves that are currently implemented are:
 
 ## Optimization protocols
 
-The accuracy of a given free energy method with a low variance free energy estimator relies on the used thermodynmic path and sampling of phase space, as well as a Hamiltonian that is able to describe the energetics of the system with high accuracy.   
+The accuracy of a given free energy method with a low variance free energy estimator relies on the used thermodynmic path and sampling of phase space, as well as a Hamiltonian that can describe the energetics of the system with high accuracy.   
