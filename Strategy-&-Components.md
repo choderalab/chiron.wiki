@@ -19,10 +19,11 @@ The MCMC moves that are currently implemented are:
 
 ## Reporter
 
-## Thermodynamic ensembles
+`chiron` hides much of the complexity of reporting behind the scenes. Every MCMCMove creates its reporter and writes coordinates and log files in the directory defined in the `BaseReporter` class.
 
 
 ## Multistate sampler and replica mixing
 
+## Optimization protocols
 
-
+The accuracy of a given free energy method with a low variance free energy estimator relies on the used thermodynmic path and sampling of phase space, as well as a Hamiltonian that is able to describe the energetics of the system with high accuracy.   
