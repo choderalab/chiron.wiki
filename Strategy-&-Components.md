@@ -9,9 +9,13 @@ An example of a conditional distribution that can be targeted from this joint di
 This is reflected in the current implementation of the `MCMCSampler`, which chains different `MCMCMoves` and propagates the markov chain based on a given MCMC schedule. The probability density that is target is defined in the `ThermodynamicState` object, and the current state of the chain is saved in the fields of the `SamplerState`, which contains the current sample `x0` and the `current_seed` (which specifies its position in the pseudo-random number stream) as necessary fields (optional fields include `v0` as the velocities and `box_vectors` for periodic systems).
 
 Initially, we are supporting metropolized and non-metropolized MCMC moves. 
-An example for a non-metropolized MCMC move is Langevin dynamics, an example of a metropolized MCMC move is a Monte-Carlo displacement move that is accepted/rejected based on the log acceptance probability.
+An example of a non-metropolized MCMC move is Langevin dynamics; an example of a metropolized MCMC move is a Monte-Carlo displacement move that is accepted/rejected based on the log acceptance probability.
 The MCMC moves that are currently implemented are:
 
 - Molecular dynamics moves that update positions for all particles $x$ using a Langevin-like integrator with all other thermodynamic parameters fixed
 - Monte-Carlo barostats that scale molecules to sample the volume (and scaled positions) with all other thermodynamic parameters fixed
-- Monte-Carlo displacement moves that update positions for all particles $x$ using a random displacement to 
+- Monte-Carlo displacement moves that update positions for all particles $x$ using a random displacement
+
+## Examples
+
+
