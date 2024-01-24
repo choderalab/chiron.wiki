@@ -3,8 +3,10 @@ This document describes the key components of and ideas behind **chiron**.
 ## Theory
 
 Sampling in molecular simulation can be considered a form of Markov chain Monte Carlo (MCMC), where the goal is to sample from a conditional or joint distribution with MCMC moves that preserve this density.
-The joint distribution is defined over both dynamic variables (atomic positions, box vectors, variable particle numbers) and thermodynamic states (potential, temperature, pressure, chemical potentials of various components, alchemical states), embedded in an expanded ensemble framework.
+The joint distribution is defined over dynamic variables (atomic positions, box vectors, variable particle numbers) and thermodynamic states (potential, temperature, pressure, chemical potentials of various components, and alchemical states) embedded in an expanded ensemble framework.
 An example of a conditional distribution that can be targeted from this joint distribution is e.g. the Boltzmann distribution in the `NpT` ensemble, i.e. $(x, V) \propto p(x, V | N, p, T, µ, λ, g)$.
+
+This is reflected in the implementation of the `MCMCSampler`, which chains different `MCMoves` and propagates the Markov chain. The probability density it is sampling from is defined by the `ThermodynamicState` object, and the current state of the chain is saved in the `SamplerState`.  
 
 Some examples of MCMC move classes that can be combined:
 
