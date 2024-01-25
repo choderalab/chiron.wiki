@@ -7,7 +7,7 @@ In the following examples are given to outline its functionality.
 
 In this example, a Lennard-Jones fluid is simulated, and the trajectory is reported.
 We start by importing the potential (this is a custom potential using the familiar 12-6 Lennard-Jones potential and the LennardJonesFluid testsystem from `openmmtools`. 
-```
+```python
 from chiron.potential import LJPotential
 from openmmtools.testsystems import LennardJonesFluid
 
@@ -16,7 +16,7 @@ lj_potential = LJPotential(lj_fluid.topology)
 ```
 We need to initialize the pseudo-random number generator. Next, we import the `ThermodynamicState` and `SamplerState`, which define the probability density of the MCMC chain and the current state of the sampler.
 
-```
+```python
 # set the seed of the pseudo-random number generator
 from chiron.utils import PRNG
 PRNG.set_seed(1234)
@@ -37,7 +37,7 @@ sampler_state = SamplerState(testsystem.positions, PRNG.get_random_key())
 In the next code block, the Langevin Integrator and its reporter are set up (which will automatically write properties of interest). 
 The reporter will automatically write in the directory specified in the `BaseReporter.set_directory`.
 The `LangevinIntegrator` consumes an instance of the `SamplerState` and `ThermodynamicState` and returns a new `SamplerState`.
-```
+```python
 from chiron.reporters import LangevinDynamicsReporter
 from chiron.reporters import BaseReporter
 
@@ -63,7 +63,7 @@ We use the MultistateSampler (a simplified re-implementation of the same class i
 
 The `MultistateSampler` uses a `MCMCSampler` and a list of `ThermodynamicState`s (defining the different harmonic oscillators) and `SamplerState`s. The `MultistateSampler` propagates a markov chain for each of the harmonic oscillators according to the MCMCMoves defined in `MCMCSampler` (in the following, we use `LangevinDynamicsMove`). After each iteration, the coordinates are saved, and the energy matrix (n_replica, n_states, n_iterations) is calculated (and used for the free energy estimate using `mbar`).
 
-```
+```python
 # setting up the MCMC moves, sampler and scheduler
 from chiron.mcmc import LangevinDynamicsMove
 from chiron.mcmc import MCMCSampler, MoveSchedule
@@ -73,6 +73,7 @@ move_schedule = MoveSchedule([("LangevinDynamicsMove", lang_move)])
 mcmc_sampler = MCMCSampler(
     move_schedule,
 )
+
 # setting up the reporter and directory where to save trajectories and log files
 from chiron.reporters import MultistateReporter, BaseReporter
 BaseReporter.set_directory("multistate_test")
@@ -143,4 +144,4 @@ ho_sampler.run(n_iteratinos)
 
 # print the resulting free energies
 print(ho_sampler.analytical_f_i)
-
+```
