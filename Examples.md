@@ -57,6 +57,12 @@ sampler_state = integrator.run(
 ```
 
 ### Free energy difference of harmonic oscillators
+
+The free energy difference between 4 harmonic oscillators with different force constants is calculated.
+We use the MultistateSampler (a simplified re-implementation of the same class in the `openmmtools` library).
+
+The `MultistateSampler` uses a `MCMCSampler` and a list of `ThermodynamicState`s (defining the different harmonic oscillators) and `SamplerState`s. The `MultistateSampler` propagates a markov chain for each of the harmonic oscillators according to the MCMCMoves defined in `MCMCSampler` (in the following, we use `LangevinDynamicsMove`). After each iteration, the coordinates are saved, and the energy matrix (n_replica, n_states, n_iterations) is calculated (and used for the free energy estimate using `mbar`).
+
 ```
 # setting up the MCMC moves, sampler and scheduler
 from chiron.mcmc import LangevinDynamicsMove
@@ -80,11 +86,12 @@ multistate_sampler = MultiStateSampler(mcmc_sampler=mcmc_sampler, reporter=repor
 from openmmtools.testsystems import HarmonicOscillator
 ho = HarmonicOscillator()
 
-# the free energy between 4 harmonic oscillator with different force constant is calculated (and, therefore, # different ThermodynamicState
+# the free energy between 4 harmonic oscillators with different force constants 
+# is calculated (and, therefore, different thermodynamic states)
 from chiron.states import ThermodynamicState, SamplerState
 from chiron.potential import HarmonicOscillatorPotential
 
-# calculate the dimensionless foce constant
+# calculate the dimensionless force constant
 n_states = 4
 T = 300.0 * unit.kelvin  # Minimum temperature.
 kT = unit.BOLTZMANN_CONSTANT_kB * T * unit.AVOGADRO_CONSTANT_NA
@@ -105,7 +112,7 @@ print(f"Initialize harmonic oscillator with {n_states} states and ks {Ks}")
 from chiron.utils import PRNG
 
 PRNG.set_seed(1234)
-# initialize 4 sampler states, each with their own pseudo-random number stream
+# initialize 4 sampler states, each with their pseudo-random number stream
 sampler_state = [
     SamplerState(ho.positions, current_PRNG_key=PRNG.get_random_key())
     for _ in sigmas
@@ -127,21 +134,13 @@ multistate_sampler.create(
     nbr_list=None, # harmonic oscillators don't interact with each other
 )
     
-print(f'Analytic f_i: {f_i - f_i[:, np.newaxis]}')
+print(f'True free energy difference: f_i: {f_i - f_i[:, np.newaxis]}')
 # which will return [ 0.        , -0.28593054, -0.54696467, -0.78709279]    
 
-# now set up the MCMC sampling (using Langevin Dyanmics)
+# set up the MCMC sampling (using Langevin dynamics)
 n_iteratinos = 100 # le't use 100 MCMC moves
-    ho_sampler.run(n_iteratinos)
+ho_sampler.run(n_iteratinos)
 
-    # check that we have the correct number of iterations, replicas and states
-    assert ho_sampler.iteration == n_iteratinos
-    assert ho_sampler._iteration == n_iteratinos
-    assert ho_sampler.n_replicas == 4
-    assert ho_sampler.n_states == 4
-
-    u_kn = ho_sampler._reporter.get_property("u_kn")
-    assert u_kn.shape == (n_iteratinos, 4, 4)
-    # check that the free energies are correct
-    print(ho_sampler.analytical_f_i)
+# print the resulting free energies
+print(ho_sampler.analytical_f_i)
 
